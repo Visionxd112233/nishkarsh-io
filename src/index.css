@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .tabular-nums-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.halftone-bg {
+  background-image: radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+  background-size: 10px 10px;
+}
+
+.dark .halftone-bg {
+  background-image: radial-gradient(rgba(34, 197, 94, 0.1) 1px, transparent 1px);
+  background-size: 10px 10px;
+}
+
+.comic-panel {
+  border-radius: 2px;
+  border-width: 2px;
+}
+
+.bevel-panel {
+  clip-path: polygon(
+    0 0,
+    calc(100% - 14px) 0,
+    100% 14px,
+    100% 100%,
+    14px 100%,
+    0 calc(100% - 14px)
+  );
+}
+
+.diagonal-slash-left {
+  clip-path: polygon(0 0, 58% 0, 44% 100%, 0 100%);
+}
+
+.diagonal-slash-right {
+  clip-path: polygon(58% 0, 100% 0, 100% 100%, 44% 100%);
+}
+
+@keyframes reactor-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes reactor-spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.animate-reactor-slow {
+  animation: reactor-spin-slow 24s linear infinite;
+  transform-origin: center;
+}
+
+.animate-reactor-reverse {
+  animation: reactor-spin-reverse 18s linear infinite;
+  transform-origin: center;
+}
